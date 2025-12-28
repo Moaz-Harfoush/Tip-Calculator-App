@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&display=swap');
+
+/* Define color variables for consistent theming */
+:root {
+    --Strong-cyan: hsl(172, 67%, 45%);
+    --Very-dark-cyan: hsl(183, 100%, 15%);
+    --Dark-grayish-cyan-2: hsl(186, 25%, 65%);   
+    --Dark-grayish-cyan-1: hsl(184, 29%, 35%);     
+    --Light-grayish-cyan-2: hsl(185, 41%, 84%);
+    --Light-grayish-cyan-1: hsl(189, 47%, 97%);
+    --White: hsl(0, 0%, 100%);
+}
+
+* {
+    padding: 0;
+    margin: 0;
+
+    /* Prevent padding and border from affecting element size */
+    box-sizing: border-box;
+}
+
+body {    
+    display: grid;
+    place-items: center;
+    height: 100vh;
+    font-family: 'Space Mono', monospace;
+    background-color: var(--Light-grayish-cyan-2);
+    caret-color: transparent;
+    overflow-x: hidden;
+}
+
+.app-wrapper {
+    height: 550px;
+    display: flex;
+    gap: 50px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.app-title p {
+    color: var(--Very-dark-cyan);
+    text-transform: uppercase;
+    font-size: 20px;
+    letter-spacing: 10px;
+}
+
+.calculator-container {
+    width: 100%;
+    max-width: 900px;
+    background: #fff;
+    border-radius: 20px;
+    display: flex;
+    gap: 20px;
+    flex: 1;
+    padding: 20px 30px;
+}
+
+.form-section {
+    width: 50%;
+    display: flex;
+    justify-content: space-around;
+    flex-direction: column;
+}
+
+.bill-input-wrapper, .people-input-wrapper {
+    position: relative;
+}
+
+/* Add icons inside input fields using pseudo-elements */
+.bill-input-wrapper::before, .people-input-wrapper::before {
+    position: absolute;
+    left: 5%;
+    top: 60%;
+    z-index: 3;
+}
+
+.bill-input-wrapper::before {
+    content: url("images/icon-dollar.svg");
+}
+
+.people-input-wrapper::before {
+    content: url("images/icon-person.svg");
+}
+
+label {
+    display: inline-block;
+    color: var(--Dark-grayish-cyan-1);
+    margin: 5px 0;
+}
+
+.label-error-wrapper {
+    display: flex;
+    justify-content: space-between;
+}
+
+.label-error-wrapper span {
+    margin-top: 5px;
+    color: #ff5959;
+    display: none;
+}
+
+input {
+    background-color: var(--Light-grayish-cyan-1);
+    color: var(--Very-dark-cyan);
+    direction: rtl;
+    caret-color: var(--Strong-cyan);
+    border-radius: 10px;
+    outline: none;
+    border: none;
+    font-size: 25px;
+    font-weight: bold;
+    width: 100%;
+    padding: 10px;    
+    position: relative;
+}
+
+input:focus {
+    outline: 2px solid var(--Strong-cyan);
+    box-shadow: 0 0 5px var(--Strong-cyan);
+}
+
+input::placeholder {
+    color: var(--Dark-grayish-cyan-1);
+}
+
+/* Show error message when input is invalid */
+.label-error-wrapper span.active {
+    display: inline-block;
+}
+
+/* Style input border in error state */
+.people-input.active {
+    outline: none;
+    box-shadow: none;
+    border: 2px solid red;
+}
+
+button {
+    all: unset;
+    border-radius: 5px;    
+    text-align: center;
+    user-select: none;
+    cursor: pointer;
+    font-size: 25px;
+    transition: .5s;
+}
+
+.tip-section {
+    width: 100%;
+}
+
+.tip-section p {
+    color: var(--Dark-grayish-cyan-1);
+    margin-bottom: 5px;
+}
+
+/* Grid layout for tip percentage buttons */
+.tip-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.tip-options button, .tip-options input {
+    width: 100%;
+    padding: 5px 10px;
+    box-sizing: border-box;
+}
+
+.tip-button {
+    background-color: var(--Very-dark-cyan);
+    color: var(--White);
+}
+
+.tip-button:hover, .tip-button.active {
+    background-color: var(--Strong-cyan);
+    color: var(--Very-dark-cyan);
+}
+
+.result-section {
+    background-color: var(--Very-dark-cyan);
+    min-width: fit-content;
+    width: 50%;
+    border-radius: 20px;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+}
+
+.result-values {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.amount-line {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.amount-title {
+    color: var(--White);
+}
+
+.amount-subtext {
+    color: var(--Dark-grayish-cyan-2);
+}
+
+.amount-value {
+    color: var(--Strong-cyan);
+    font-size: 55px;
+    margin-top: -20px;
+}
+
+.reset-button {
+    background-color: hsl(183, 100%, 20%);
+    color: var(--Dark-grayish-cyan-2);
+    padding: 5px 20px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+/* Highlight reset button on hover or active state */
+.reset-button:hover, .reset-button.active {
+    background-color: var(--Strong-cyan);
+    color: var(--Very-dark-cyan);
+}
+
+/* Responsive adjustments for tablets and smaller screens */
+@media (max-width: 1024px) {
+
+    .app-wrapper {
+        height: auto;
+        margin-top: 40px;
+    }
+
+    .calculator-container {
+        flex-direction: column;
+    }
+
+    .form-section {
+        width: 100%;
+        gap: 20px;
+    }
+
+    .result-section {
+        width: 100%;
+        gap: 30px;
+    }
+
+}
+
+/* Responsive layout for mobile devices */
+@media (max-width: 768px) {
+    
+    .tip-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .amount-value {
+        font-size: 25px;
+        margin-top: 0px;
+    }
+}

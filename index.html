@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <meta name="description" content="A clean and responsive tip calculator to split bills and calculate tips easily using HTML, CSS, and JavaScript.">
+    <title>Tip calculator app</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-wrapper">
+
+        <div class="app-title">
+            <p>Spli</p>
+            <p>tter</p>
+        </div>
+
+        <div class="calculator-container">
+
+            <div class="form-section">
+
+                <div class="bill-input-wrapper">
+                    <label for="bill">Bill</label>
+                    <input type="text" maxlength="7" id="bill" placeholder="0" class="bill-input" autocomplete="off" >
+                </div>
+
+                <div class="tip-section">
+                    <p>Select Tip %</p>
+
+                    <div class="tip-options">
+                        <button class="tip-button">5%</button>
+                        <button class="tip-button">10%</button>
+                        <button class="tip-button">15%</button>
+                        <button class="tip-button">25%</button>
+                        <button class="tip-button">50%</button>
+                        <input type="text" maxlength="2" class="custom-tip-input" id="number" placeholder="Custom" autocomplete="off" aria-label="Custom tip percentage" />
+                    </div>
+
+                </div>
+
+                <div class="people-input-wrapper">
+                    <div class="label-error-wrapper">
+                        <label for="people">Number of People</label>
+                        <span class="error-message">Can't be zero</span>
+                    </div>
+
+                    <input id="people" type="text" maxlength="7" placeholder="0" class="people-input" autocomplete="off">
+                </div>
+
+            </div>
+
+            <div class="result-section">
+
+                <div class="result-values">
+
+                    <div class="amount-line">
+                        <div class="amount-label">
+                            <p class="amount-title">Tip Amount</p>
+                            <p class="amount-subtext">/ person</p>
+                        </div>
+
+                        <p class="amount-value">$0.00</p>
+                    </div>
+
+                    <div class="amount-line">
+                        <div class="amount-label">
+                            <p class="amount-title">Total</p>
+                            <p class="amount-subtext">/ person</p>
+                        </div>
+
+                        <p class="amount-value">$0.00</p>
+                    </div>
+
+                </div>
+
+                <button class="reset-button">Reset</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <script src="script.js"></script>
+    
+</body>
+</html>
